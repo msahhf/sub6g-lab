@@ -1,0 +1,28 @@
+# ---- Build artifacts & model weights (never in git) ----
+*.gguf
+*.gguf-*
+*.safetensors
+*.imatrix.gguf
+modelfiles/generated/
+dist/
+work/
+logs/
+*.log
+
+# ---- Secrets & local config ----
+.env
+.env.*
+!.env.example
+secrets/
+*.token
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+
+# ---- OS / editor ----
+.DS_Store
+*.swp

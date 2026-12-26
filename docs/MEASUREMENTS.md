@@ -1,0 +1,60 @@
+# Measurements — Target Laptop
+
+> **Built with Bilge** — https://bilge.gov.tr/license
+>
+> All numbers below were measured on the author's laptop (RTX 3050 Laptop 6 GB + 16 GB RAM).
+> They are not vendor claims and not TÜBİTAK claims; see `docs/MODEL-LICENSE.md`.
+
+## Test machine
+
+| Item | Value |
+| --- | --- |
+| GPU | NVIDIA GeForce RTX 3050 4GB (6 GB VRAM, Ada) |
+| RAM | 16 GB (DDR5) |
+| Swap | 31 GB (zram + swapfile) |
+| CPU | Intel Core i7-13620H |
+| OS | CachyOS (Arch-based), kernel linux-cachyos |
+| Runtime | Ollama 0.14.x, llama.cpp (system package, Dec 2026) |
+| Disk | NVMe, ext4 |
+
+## Method
+
+- Each quant was loaded in Ollama at **8192-token context** (the daily-driver setting),
+  single user, no other GPU load.
+- Speed: average of three completions of the same Turkish prompt, Ollama-reported
+  `eval_rate` (tokens/s), rounded.
+- GPU fit: from `ollama ps` processor split — "100% GPU" means the whole model plus KV
+  cache stayed in VRAM.
+- Correctness: a fixed Turkish probe set (arithmetic, grammar, long-form, repetition)
+  reviewed manually; **pass** = no wrong arithmetic and no repetition loop within the
+  generated window.
+
+## Results (baseline — 2026-12-24, re-quantized from IQ4_XS)
+
+These rows are the **known-debt batch**: derived from the already-quantized IQ4_XS file.
+Phase 2 (ROADMAP) rebuilds them from a high-precision source; rows will be replaced, not
+silently edited.
+
+| Artifact | Size | GPU split | Speed | Verdict |
+| --- | --- | --- | --- | --- |
+| `Bilge-9B-Talimat-IQ4_XS.gguf` (upstream) | 5.0 GB | 18% CPU / 82% GPU | 18–24 tok/s | correct, but CPU-spills |
+| `SUB6G-Bilge-9B-Talimat-IQ3_M.gguf` | 4.2 GB | **100% GPU** | **34–43 tok/s** | **pass — daily driver** |
+| `SUB6G-Bilge-9B-Talimat-IQ3_XXS.gguf` | 3.7 GB | 100% GPU | ~40 tok/s | pass but verbose |
+| `SUB6G-Bilge-9B-Talimat-Q2_K.gguf` | 3.6 GB | 100% GPU | ~44 tok/s | **fail — arithmetic errors; not recommended** |
+
+## Findings
+
+1. **Size gate confirmed.** 5.0 GB IQ4_XS spills to CPU; 4.2 GB IQ3_M is the largest variant
+   that fits VRAM at 8K context with KV cache. See `docs/HARDWARE.md`.
+2. **Double quantization is visible.** Q2_K's arithmetic failures match the expected damage
+   of IQ4_XS → Q2_K (two lossy passes). This motivated Phase 2.
+3. **IQ3_M is the sweet spot** for this machine: ~2× the speed of IQ4_XS, no measured
+   quality regression on the probe set.
+4. **Imatrix matters** on the sub-4-bit variants; Q2_K was built with the imatrix and still
+   failed arithmetic — a floor effect, not a calibration problem.
+
+## Open measurement tasks
+
+- [ ] Re-measure every variant after the Phase 2 clean-source rebuild.
+- [ ] Add perplexity numbers (tr) alongside the qualitative verdicts.
+- [ ] Record exact prompt set + seeds in `scripts/spot_check.sh` output for reproducibility.

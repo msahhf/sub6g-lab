@@ -1,0 +1,33 @@
+sub6g-lab
+Copyright 2026 Muhammedşah Fidan
+
+This product includes software and model artifacts developed by others:
+
+=== Model (weights; not redistributed in this git repo) ===
+
+Bilge-9B-Talimat
+  License: bilge-community-1.0 (Apache-2.0 + additional terms)
+  Copyright © 2026 TÜBİTAK BİLGEM
+  https://huggingface.co/DenizDius/Bilge-9B-Talimat
+  Notice: derived quantizations carry the required attribution "Built with Bilge"
+  (https://bilge.gov.tr/license). No endorsement by TÜBİTAK / TÜBİTAK BİLGEM is claimed.
+
+Bilge-9B-base (upstream of the fine-tune)
+  BILGEM-AI/Bilge-9B-base — same license family; full chain:
+  https://bilge.gov.tr/license
+
+llama.cpp (GGUF quantization tools: llama-quantize, llama-imatrix)
+  License: MIT
+  Copyright (c) 2023 Georgi Gerganov and llama.cpp contributors
+  https://github.com/ggml-org/llama.cpp
+
+Ollama (runtime used for registration and spot checks)
+  License: MIT
+  Copyright (c) Ollama Inc.
+  https://github.com/ollama/ollama
+
+=== Calibration data ===
+
+The importance-matrix corpus is a fetch manifest, not a copy: every entry in
+data/calibration/MANIFEST.md lists its own source and license. Nothing from that corpus is
+redistributed in this repository; only public dataset identifiers and scripts are committed.
