@@ -33,7 +33,9 @@
 
 These rows are the **known-debt batch**: derived from the already-quantized IQ4_XS file.
 Phase 2 (ROADMAP) rebuilds them from a high-precision source; rows will be replaced, not
-silently edited.
+silently edited. Owner decision (2026-12-26): these builds **remain installed** as the A/B
+baseline — the clean rebuilds land as separate `sub6g-bilge-9b:<quant>` tags and must beat
+these numbers to become the new daily driver.
 
 | Artifact | Size | GPU split | Speed | Verdict |
 | --- | --- | --- | --- | --- |

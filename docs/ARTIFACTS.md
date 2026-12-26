@@ -50,9 +50,22 @@ SUB6G-Bilge-9B-Talimat-<QUANT>[-rN].gguf
 
 | Artifact | Source path | SHA256 (first 12) | HF state |
 | --- | --- | --- | --- |
-| `SUB6G-Bilge-9B-Talimat-IQ3_M.gguf` | pragmatic (IQ4_XS → IQ3_M, deprecated double-quant) | _local only, Phase 5 upload_ | pending |
-| `SUB6G-Bilge-9B-Talimat-IQ3_XXS.gguf` | pragmatic | _local only_ | pending |
-| `SUB6G-Bilge-9B-Talimat-Q2_K.gguf` | pragmatic | _local only_ | **do not publish — fails arithmetic probe** |
+| `SUB6G-Bilge-9B-Talimat-IQ3_M.gguf` | pragmatic-v2 (**Q8_0 → IQ3_M**, single lossy pass) | _build 2026-12-26_ | pending Phase 4 gate |
+| `SUB6G-Bilge-9B-Talimat-IQ3_XXS.gguf` | pragmatic-v2 (Q8_0 → …) | _planned_ | pending |
+| `SUB6G-Bilge-9B-Talimat-Q2_K.gguf` | pragmatic-v2 (Q8_0 → …) | _planned probe only_ | **do not publish unless probe passes (legacy build failed arithmetic)** |
 
-Local files currently sit in `~/Belgeler/temp/bilge/` (pre-repo working dir); Phase 5 moves
-the approved winners into HF with checksums.
+### Legacy double-quant builds (kept, not published)
+
+Decision (2026-12-26, owner): the IQ4_XS-derived builds **stay on disk and in Ollama** as
+the local baseline for A/B spot checks against the clean Q8_0-derived rebuilds.
+
+| Legacy file (`~/Belgeler/temp/bilge/`) | Ollama tag | Role |
+| --- | --- | --- |
+| `Bilge-9B-Talimat-IQ4_XS.gguf` (upstream) | `bilge-9b-talimat` | control |
+| `Bilge-9B-Talimat-IQ3_M.gguf` (from IQ4_XS) | `bilge-9b-talimat-iq3m` | baseline to beat |
+| `Bilge-9B-Talimat-IQ3_XXS.gguf` (from IQ4_XS) | `bilge-9b-talimat-iq3xxs` | baseline |
+| `Bilge-9B-Talimat-Q2_K.gguf` (from IQ4_XS) | `bilge-9b-talimat-q2k` | failure record |
+
+Clean rebuilds register side-by-side as `sub6g-bilge-9b:<quant>` — no tag collisions,
+both families coexist. Legacy files are **not** uploaded to Hugging Face; only
+single-lossy-pass (or better) artifacts can be published.
