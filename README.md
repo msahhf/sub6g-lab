@@ -122,7 +122,7 @@ Full version with acceptance criteria: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Releases & artifacts
 
-Published quantized weights: **Hugging Face** — `msahhf/sub6g-lab` (see [`docs/ARTIFACTS.md`](docs/ARTIFACTS.md)).
+Published quantized weights: **Hugging Face** — `muhammedsah/sub6g-lab` (see [`docs/ARTIFACTS.md`](docs/ARTIFACTS.md)).
 GitHub does not host the GGUF binaries (multi-GB, and 100 MB per-file limit).
 
 ## Licensing (read before redistributing)

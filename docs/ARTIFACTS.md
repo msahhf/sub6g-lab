@@ -5,7 +5,7 @@
 | Location | Contents |
 | --- | --- |
 | GitHub (`msahhf/sub6g-lab`) | scripts, docs, measurements — **no weights** |
-| Hugging Face (`msahhf/sub6g-lab`) | `SUB6G-…` GGUFs, `SHA256SUMS`, `Modelfile`s, model card |
+| Hugging Face (`muhammedsah/sub6g-lab`) | `SUB6G-…` GGUFs, `SHA256SUMS`, `Modelfile`s, model card |
 
 Rationale: multi-GB GGUFs don't belong in git (100 MB hard limit per file), and HF is where
 model consumers look.

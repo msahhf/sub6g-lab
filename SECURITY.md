@@ -10,7 +10,7 @@ no web server, no telemetry. The model weights are published on Hugging Face.
 In scope:
 
 - `scripts/*.sh` — download/quantize/register/eval pipeline
-- published artifacts on `huggingface.co/msahhf/sub6g-lab` (model-card correctness,
+- published artifacts on `huggingface.co/muhammedsah/sub6g-lab` (model-card correctness,
   checksum integrity, supply-chain of the GGUFs)
 - `data/calibration/MANIFEST.md` — corpus provenance and license screening
 
