@@ -109,7 +109,7 @@ publish. The clean `SUB6G-…-IQ3_M` may still be published as a **reproducible 
 build** (single documented pass) — but it must be labelled a reproducibility artifact, not an
 improvement. Awaiting an owner decision.
 
-- Hugging Face repo `msahhf/sub6g-lab`, artifacts named `SUB6G-Bilge-9B-Talimat-<QUANT>.gguf`.
+- Hugging Face repo `muhammedsah/sub6g-lab`, artifacts named `SUB6G-Bilge-9B-Talimat-<QUANT>.gguf`.
 - `SHA256SUMS` regenerated at upload time; model card carries the "Built with Bilge"
   notice, the license identifier `bilge-community-1.0`, the base-model link, and the
   measured table.
@@ -120,13 +120,13 @@ improvement. Awaiting an owner decision.
 
 ---
 
-## Phase 6 — Domain improvement · ⬜
+## Phase 6 — Domain improvement · ⏳ in progress (plan 2026-12-31)
 
-Pick one Turkish niche (candidate: Turkish language/spelling quality, since repetition
-loops and grammar drift are the measured weak points) and improve it with QLoRA on Kaggle,
-then re-run Phases 3–5 on the merged adapter. Tracked as its own plan; the earlier Gemma 4
-E2B QLoRA evaluation (base PPL 23.16 → tuned 4.51 over 383 held-out samples) is the
-reference for how the evaluation is structured.
+Pick Turkish language/spelling quality (repetition loops and grammar drift are the measured
+weak points) and improve it with QLoRA on Kaggle, then re-run Phases 3–5 on the merged
+adapter. Full plan: [PHASE6-PLAN.md](PHASE6-PLAN.md). The earlier Gemma 4 E2B QLoRA
+evaluation (base PPL 23.16 → tuned 4.51 over 383 held-out samples) is the reference for how
+the evaluation is structured.
 
 ---
 
