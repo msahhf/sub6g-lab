@@ -50,7 +50,7 @@ SUB6G-Bilge-9B-Talimat-<QUANT>[-rN].gguf
 
 | Artifact | Source path | SHA256 (first 12) | HF state |
 | --- | --- | --- | --- |
-| `SUB6G-Bilge-9B-Talimat-IQ3_M.gguf` | pragmatic-v2 (**Q8_0 → IQ3_M**, single lossy pass) | _build 2026-12-26_ | pending Phase 4 gate |
+| `SUB6G-Bilge-9B-Talimat-IQ3_M.gguf` | pragmatic-v2 (**Q8_0 → IQ3_M**, single lossy pass) | `0273e94d860d` | **published 2026-12-31** on `muhammedsah/sub6g-lab` (reproducible canonical build, not an improvement) |
 | `SUB6G-Bilge-9B-Talimat-IQ3_XXS.gguf` | pragmatic-v2 (Q8_0 → …) | _planned_ | pending |
 | `SUB6G-Bilge-9B-Talimat-Q2_K.gguf` | pragmatic-v2 (Q8_0 → …) | _planned probe only_ | **do not publish unless probe passes (legacy build failed arithmetic)** |
 

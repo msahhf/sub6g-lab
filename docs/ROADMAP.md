@@ -102,12 +102,12 @@ correctness. Probes (all greedy, fixed seed):
 
 ---
 
-## Phase 5 — Publish · ⏸️ on hold (nothing beats the gate yet)
+## Phase 5 — Publish · ✅ done (2026-12-31, reproducibility artifact)
 
-As of 2026-12-31 no variant has beaten the daily driver, so there is no quality reason to
-publish. The clean `SUB6G-…-IQ3_M` may still be published as a **reproducible canonical
-build** (single documented pass) — but it must be labelled a reproducibility artifact, not an
-improvement. Awaiting an owner decision.
+Owner decision: publish the clean `SUB6G-…-IQ3_M` as a **reproducible canonical build**
+(single documented pass, upstream imatrix) — not as an improvement; no variant has beaten
+the daily driver. Live at `muhammedsah/sub6g-lab` (commit `bf369f9`): GGUF (4 249 405 600 B,
+LFS SHA256 `0273e94d860d…`), `SHA256SUMS`, `Modelfile`, model card, `LICENSE`, `NOTICE`.
 
 - Hugging Face repo `muhammedsah/sub6g-lab`, artifacts named `SUB6G-Bilge-9B-Talimat-<QUANT>.gguf`.
 - `SHA256SUMS` regenerated at upload time; model card carries the "Built with Bilge"
