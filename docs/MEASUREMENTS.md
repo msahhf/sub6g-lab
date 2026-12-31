@@ -57,11 +57,19 @@ Compared head-to-head against the legacy `bilge-9b-talimat-iq3m` (IQ4_XS → IQ3
 | Offload | 100% GPU | 100% GPU | tie |
 | Generation speed | ~35 tok/s | ~35–37 tok/s | tie |
 | Arithmetic (20 items, 2 runs) | 18/20* | 19/20* | tie |
-| Turkish grammar/factual probes | correct, one verbose ramble | correct, crisper | legacy marginally better (n=1) |
+| Turkish grammar/factual probes (after template fix) | correct | correct | tie |
 
 \* The two "misses" each round were number-parsing artifacts of a trailing number in a
 verbose answer, not arithmetic errors; on the strict "write only the number" run **both
 scored 8/8**.
+
+**Template correction (2026-12-31).** The first qualitative run looked odd for the new
+build because `register_ollama.sh` had registered it with a Gemma-style template
+(`<|start|>…<|end|>`, stop `<end|>`) while Bilge-9B-Talimat is Qwen3/ChatML
+(`<|im_start|>…<|im_end|>`). The script now reproduces the upstream ChatML template and
+parameters byte-for-byte (`stop <|im_end|>`); re-running the same probes (identity, capital,
+grammar correction) gives correct answers on both builds — the earlier "weird" response was
+a harness/template bug, not a quantization artifact. The negative result above stands.
 
 **Honest negative result: rebuilding IQ3_M from Q8_0 gave no measurable gain over the
 double-quantized build on this laptop.** Speed identical (same size/format), arithmetic

@@ -27,6 +27,13 @@ not for the model artifacts (those are named `SUB6G-Bilge-9B-Talimat-<QUANT>[-rN
 
 - (none)
 
+### Fixed
+
+- `scripts/register_ollama.sh`: registered a Gemma-style template (`<|start|>…<|end|>`,
+  stop `<end|>`) instead of Bilge-9B-Talimat's ChatML (`<|im_start|>…<|im_end|>`, stop
+  `<|im_end|>`), corrupting responses of newly built quants. The script now reproduces the
+  upstream template and parameters exactly.
+
 ### Deprecated
 
 - Deriving new quants from the already-quantized IQ4_XS file (double quantization).
