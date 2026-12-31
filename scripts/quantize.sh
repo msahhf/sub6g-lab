@@ -24,15 +24,16 @@ need "$LLAMA_QUANTIZE"
 mkdir -p "$OUT_DIR"
 require_free_gib "$OUT_DIR" 8
 
-ARGS=("$SRC" "$OUT" "$QUANT"
-      --imatrix "$IMX"
+ARGS=(--imatrix "$IMX"
       --max-buffer-size "$MAX_BUFFER_MIB")
 # quant'lı kaynaktan quant'a: --allow-requantize gerekir (Q8_0, IQ4_XS, …)
 case "$NEEDED" in
   *F16*|*f16*|*BF16*|*bf16*) : ;;
   *) ARGS+=(--allow-requantize) ;;
 esac
-[[ -n "${QUANT_THREADS:-}" ]] && ARGS+=(--threads "$QUANT_THREADS")
+# llama-quantize (yeni CLI): önce bayraklar, sonra model-in model-out tip [işparçacık]
+ARGS+=("$SRC" "$OUT" "$QUANT")
+[[ -n "${QUANT_THREADS:-}" ]] && ARGS+=("$QUANT_THREADS")
 
 info "çalıştırılıyor: $LLAMA_QUANTIZE ${ARGS[*]}"
 info "RAM koruması: --max-buffer-size ${MAX_BUFFER_MIB} MiB (swap kullanımı normal)"
