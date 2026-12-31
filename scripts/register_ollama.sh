@@ -8,7 +8,7 @@ source "$(dirname "$0")/lib.sh"
 
 QUANT="${1:-}"; [[ -n "$QUANT" ]] || die "kullanım: $0 <QUANT>"
 GGUF="${DIST_DIR:-$REPO_ROOT/dist}/${ARTIFACT_PREFIX}-${QUANT}.gguf"
-TAG="sub6g-bilge-9b:$(echo "$QUANT" | tr '[:upper:]' '[:lower:]')"
+TAG="sub6g-bilge-9b:$(echo "$QUANT" | tr 'A-Z' 'a-z' | tr -d '_')"
 need ollama
 [[ -f "$GGUF" ]] || die "gguf yok: $GGUF — önce scripts/quantize.sh $QUANT"
 

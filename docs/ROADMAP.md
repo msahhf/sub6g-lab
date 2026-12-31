@@ -36,7 +36,14 @@ in 6 GB VRAM with a usable context. See [HARDWARE.md](HARDWARE.md).
 
 ---
 
-## Phase 2 — Clean source rebuild · ⏳ **current**
+## Phase 2 — Clean source rebuild · ✅ done (2026-12-31, negative result)
+
+**Result:** built `SUB6G-Bilge-9B-Talimat-IQ3_M.gguf` from upstream **Q8_0** (single lossy
+pass, upstream imatrix). Measured head-to-head vs the legacy build — **no gain** (same speed,
+same arithmetic, mixed qualitative). Double quantization did not visibly damage IQ3_M on this
+laptop. Full data: [MEASUREMENTS.md](MEASUREMENTS.md#phase-2--clean-source-rebuild-verdict-2026-12-31).
+The strict BF16→F16 path was not needed — the pragmatic Q8_0 source already matches the legacy
+build, so an even-higher-precision source would not change the verdict.
 
 **Why:** the first batch was quantized from an already-quantized `IQ4_XS` file
 (`--allow-requantize`). That is a double quantization — errors compound and the result is
@@ -73,7 +80,12 @@ The trade-off is written up in [HARDWARE.md](HARDWARE.md#source-precision-trade-
 
 ---
 
-## Phase 4 — Evaluation gate · ⬜
+## Phase 4 — Evaluation gate · ⏳ partially run (2026-12-31)
+
+First real run (Phase 2 comparison): arithmetic 20 items × 2 + Turkish grammar/factual probes
++ speed, temp 0.6 (not yet the strict greedy/fixed-seed 20/20/15 protocol). **Outcome: the
+clean IQ3_M tied the daily driver — gate "must beat" not met** (see MEASUREMENTS). A formal
+greedy run is still owed if any future variant claims the crown.
 
 A variant is only "good" if it beats the current daily driver on speed **without** losing
 correctness. Probes (all greedy, fixed seed):
@@ -90,7 +102,12 @@ correctness. Probes (all greedy, fixed seed):
 
 ---
 
-## Phase 5 — Publish · ⬜
+## Phase 5 — Publish · ⏸️ on hold (nothing beats the gate yet)
+
+As of 2026-12-31 no variant has beaten the daily driver, so there is no quality reason to
+publish. The clean `SUB6G-…-IQ3_M` may still be published as a **reproducible canonical
+build** (single documented pass) — but it must be labelled a reproducibility artifact, not an
+improvement. Awaiting an owner decision.
 
 - Hugging Face repo `msahhf/sub6g-lab`, artifacts named `SUB6G-Bilge-9B-Talimat-<QUANT>.gguf`.
 - `SHA256SUMS` regenerated at upload time; model card carries the "Built with Bilge"

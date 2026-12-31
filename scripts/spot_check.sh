@@ -5,7 +5,7 @@ set -euo pipefail
 source "$(dirname "$0")/lib.sh"
 
 QUANT="${1:-}"; [[ -n "$QUANT" ]] || die "kullanım: $0 <QUANT>"
-TAG="sub6g-bilge-9b:$(echo "$QUANT" | tr '[:upper:]' '[:lower:]')"
+TAG="sub6g-bilge-9b:$(echo "$QUANT" | tr 'A-Z' 'a-z' | tr -d '_')"
 need ollama
 ollama list | grep -q "^${TAG%:*}" || die "$TAG kayıtlı değil — önce scripts/register_ollama.sh $QUANT"
 

@@ -44,6 +44,39 @@ these numbers to become the new daily driver.
 | `SUB6G-Bilge-9B-Talimat-IQ3_XXS.gguf` | 3.7 GB | 100% GPU | ~40 tok/s | pass but verbose |
 | `SUB6G-Bilge-9B-Talimat-Q2_K.gguf` | 3.6 GB | 100% GPU | ~44 tok/s | **fail — arithmetic errors; not recommended** |
 
+## Phase 2 — clean-source rebuild verdict (2026-12-31)
+
+Produced `SUB6G-Bilge-9B-Talimat-IQ3_M.gguf` from the upstream **Q8_0** source
+(4.0 GB, SHA256 `0273e94d…968df56`) with the upstream imatrix, single lossy pass
+(`--allow-requantize`, `--max-buffer-size 1024`), registered as `sub6g-bilge-9b:iq3m`.
+Compared head-to-head against the legacy `bilge-9b-talimat-iq3m` (IQ4_XS → IQ3_M).
+
+| Metric | New (Q8_0 → IQ3_M) | Legacy (IQ4_XS → IQ3_M) | Verdict |
+| --- | --- | --- | --- |
+| File size | 4.0 GB | 4.2 GB | ~same |
+| Offload | 100% GPU | 100% GPU | tie |
+| Generation speed | ~35 tok/s | ~35–37 tok/s | tie |
+| Arithmetic (20 items, 2 runs) | 18/20* | 19/20* | tie |
+| Turkish grammar/factual probes | correct, one verbose ramble | correct, crisper | legacy marginally better (n=1) |
+
+\* The two "misses" each round were number-parsing artifacts of a trailing number in a
+verbose answer, not arithmetic errors; on the strict "write only the number" run **both
+scored 8/8**.
+
+**Honest negative result: rebuilding IQ3_M from Q8_0 gave no measurable gain over the
+double-quantized build on this laptop.** Speed identical (same size/format), arithmetic
+identical, qualitative probes mixed within single-sample noise. Conclusion: at ~3.8 bpw,
+IQ3_M is strong enough that the Q8_0-vs-IQ4_XS source difference is below the format's own
+error floor — double quantization did not visibly damage *this* variant.
+
+Implications for the roadmap:
+- No quality reason to publish the clean IQ3_M as an "upgrade"; it is only more
+  reproducible (single documented pass).
+- The Phase 4 gate ("must beat the daily driver") is **not** met — speed and correctness tie,
+  so the legacy build stays daily driver unless reproducibility alone justifies the switch.
+- Tuning quant types will not improve this model further; real gains require Phase 6
+  (domain fine-tune). Lower-bit types (IQ2/IQ3_XXS/Q2_K) already failed correctness.
+
 ## Findings
 
 1. **Size gate confirmed.** 5.0 GB IQ4_XS spills to CPU; 4.2 GB IQ3_M is the largest variant
