@@ -120,13 +120,14 @@ LFS SHA256 `0273e94d860d…`), `SHA256SUMS`, `Modelfile`, model card, `LICENSE`,
 
 ---
 
-## Phase 6 — Domain improvement · ⏳ in progress (plan 2026-12-31)
+## Phase 6 — Domain improvement · ✅ done (2027-01-01, gate not passed)
 
-Pick Turkish language/spelling quality (repetition loops and grammar drift are the measured
-weak points) and improve it with QLoRA on Kaggle, then re-run Phases 3–5 on the merged
-adapter. Full plan: [PHASE6-PLAN.md](PHASE6-PLAN.md). The earlier Gemma 4 E2B QLoRA
-evaluation (base PPL 23.16 → tuned 4.51 over 383 held-out samples) is the reference for how
-the evaluation is structured.
+QLoRA v2 finished (loss 1.492), merged and quantized on Kaggle; local Phase 4 gate:
+arithmetic 20/20, speed 34.5 tok/s, verbosity 0.72× — but **repetition 1/15 loops (same as
+baseline)**, so the variant ties the daily driver rather than beating it. Held-out PPL
+7.53 → 4.13 is a real gain. Full table:
+[MEASUREMENTS.md](MEASUREMENTS.md#phase-6--turkish-grammarspelling-qlora-2027-01-01) ·
+plan/run log: [PHASE6-PLAN.md](PHASE6-PLAN.md). Not promoted; publish is an owner decision.
 
 ---
 

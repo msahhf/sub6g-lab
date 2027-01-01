@@ -96,6 +96,30 @@ Implications for the roadmap:
 4. **Imatrix matters** on the sub-4-bit variants; Q2_K was built with the imatrix and still
    failed arithmetic — a floor effect, not a calibration problem.
 
+## Phase 6 — Turkish grammar/spelling QLoRA (2027-01-01)
+
+Artifact: `SUB6G-Bilge-9B-Talimat-Phase6-IQ3_M.gguf` (3.96 GB, SHA256 `1283ab0521a7…`),
+built from the v2 QLoRA adapter (loss 1.492, `<|im_end|>` inside the loss mask) merged on
+Kaggle CPU → `Phase6-Q8_0.gguf` (8.94 GB, `4f0bcead4d0a…`) → IQ3_M with upstream imatrix.
+Registered locally as `sub6g-bilge-9b:phase6-iq3m`. Held-out perplexity (123 rows, 33 910
+assistant tokens): **base 7.530 → v1 4.618 → v2 4.126** (v1 had the `<|im_end|>` masking bug).
+
+Phase 4 gate, greedy seed 42, 8192 ctx, `scripts/gate.py` (2027-01-01):
+
+| Probe | Phase 6 IQ3_M | IQ3_M baseline | Gate |
+| --- | --- | --- | --- |
+| Arithmetic (20, "only the number") | 20/20 | 20/20 | ✅ (≥ 18) |
+| Repetition (15 prompts × 400 tok) | 1 loop ("para transferi yapma"…) | 1 loop ("masalının"…) | ❌ both — tie |
+| Verbosity (5 prompts, mean chars) | 432 | 603 | ✅ ratio 0.72 (0.7–1.4) |
+| Speed (`eval_rate`, 100% GPU) | 34.5 tok/s | 34.1 tok/s | ✅ (≥ 30) |
+| Grammar (20 prompts, manual) | comparable; fixes "gitdim"→"gittim", "vaktım"→"vaktim" cleanly | comparable | tie |
+
+**Verdict: gate not passed — no measurable correctness/speed win over the daily driver.**
+The fine-tune's real gain is held-out PPL (−45 % vs base, −11 % vs v1) and less verbose
+answers; both models still loop on one long prompt, so the acceptance criterion ("must beat
+the daily driver without losing correctness") is not met. Kept as a research variant, not
+promoted to daily driver; publication is an owner decision.
+
 ## Open measurement tasks
 
 - [ ] Re-measure every variant after the Phase 2 clean-source rebuild.
