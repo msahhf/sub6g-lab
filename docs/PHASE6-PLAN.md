@@ -66,6 +66,37 @@ stay on HF; only the adapter is kept. Adapter is a derivative of Bilge-9B-Talima
    repetition without losing arithmetic/speed; otherwise record an honest negative result.
 5. If it passes, re-run Phase 3–5 gate and publish the winner under `SUB6G-`.
 
+## 3b. Run log (2026-12-31 → 2027-01-01)
+
+- `muhammedahfidan/bilge9b-talimat-turkce-qlora` (v1) **COMPLETE**: 2222 train / 123 val /
+  123 test, smoke loss 1.794, peak VRAM 6.75 GiB; full epoch 4600 s, `train_loss 1.497`,
+  peak VRAM 10.24 GiB, adapter 168.5 MB (47.2 M trainable, 0.52 %).
+- **Bug found:** the hand-wrapped `{%- generation %}` block ended before `<|im_end|>\n`,
+  so the end-of-turn token was outside the loss mask (TRL warned "the model may not learn
+  to stop"). Fixed in v2 (`bilge9b-talimat-turkce-qlora-v2`): `{%- generation %}` starts at
+  the assistant header and closes after `<|im_end|>\n`; verified `<|im_end|>` (1) is inside
+  the mask. v1 is kept only as the "no-stop-training" control.
+- Eval kernel `bilge9b-talimat-phase6-eval`: base vs adapter assistant-only PPL on the 123
+  held-out rows + 10 fixed Turkish grammar/spelling probes.
+
+## 3c. Results (2027-01-01)
+
+| Step | Kernel | Outcome |
+| --- | --- | --- |
+| v1 QLoRA | `bilge9b-talimat-turkce-qlora` | COMPLETE, loss 1.497, 4600 s — **bad mask** (`<|im_end|>` outside generation) kept as control |
+| v2 QLoRA | `bilge9b-talimat-turkce-qlora-v2` | COMPLETE, loss 1.492, 5897 s, smoke 1.895, peak VRAM 10.24 GiB, `<|im_end|>` inside mask ✅ |
+| Eval | `bilge9b-talimat-phase6-eval` v8 | **base PPL 7.530 → v1 4.618 → v2 4.126** (assistant-only, 123 held-out rows, 33 910 tokens) |
+| Merge | `bilge9b-talimat-phase6-merge` | adapter v2 merged into base on CPU → `SUB6G-Bilge-9B-Talimat-Phase6-Q8_0.gguf` 8.94 GB, SHA256 `4f0bcead4d0a…` |
+| Quant | `bilge9b-talimat-phase6-quant` | Q8_0 → IQ3_M with upstream imatrix → `SUB6G-Bilge-9B-Talimat-Phase6-IQ3_M.gguf` (~3.96 GB), SHA256 `1283ab0521a7…` |
+
+Probe review (10 fixed Turkish grammar/spelling prompts, greedy): PPL gain is real (−45 % vs
+base) but v2 is clearly **more verbose** (answers ~900–1100 chars vs base ~200–600) and on
+some prompts drifts into generic essay/"ders anlatımı" style with self-created errors
+(e.g. probe 3 "kitabı → kitabınu**m**" nonsense). None of the three models is reliable on
+free-form grammar explanations; the fine-tune did not fix that. Next: local Phase 4 gate
+(`scripts/gate.py`) on the Phase 6 IQ3_M vs the current IQ3_M. Acceptance: must not regress
+arithmetic/repetition and stay ≤ 1.4× baseline verbosity.
+
 ## 4. Open risks
 
 - T4 16 GB VRAM: NF4 9B ≈ 5.5 GB + activations; gradient checkpointing + short seq
